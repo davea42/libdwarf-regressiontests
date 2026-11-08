@@ -1,0 +1,17 @@
+table_offset 0x0 index 0 addr 0x100000b60
+table_offset 0x10 index 0 addr 0x100000b94
+table_offset 0x10 index 1 addr 0x100000b9c
+table_offset 0x10 index 2 addr 0x100000c0c
+table_offset 0x30 index 0 addr 0x100000c10
+table_offset 0x30 index 1 addr 0x100000c40
+table_offset 0x30 index 2 addr 0x100000c64
+table_offset 0x30 index 3 addr 0x100000c28
+table_offset 0x58 index 0 addr 0x100000c80
+table_offset 0x58 index 1 addr 0x100000c84
+table_offset 0x58 index 2 addr 0x100000c88
+table_offset 0x58 index 3 addr 0x100000c8c
+table_offset 0x58 index 4 addr 0x100000c90
+table_offset 0x58 index 5 addr 0x100000c94
+table_offset 0x58 index 6 addr 0x100000c98
+table_offset 0x58 index 7 addr 0x100000ca8
+table_offset 0x58 index 8 addr 0x100000cbc

@@ -1,0 +1,30 @@
+Out of bounds read.
+
+github Issue 336. 
+
+
+libdwarf parses the DWARF5 .debug_addr section one address
+table at a time through the public API dwarf_debug_addr_table,
+with entries read by dwarf_debug_addr_by_index. The table
+unit-length field arealen is validated against the
+section size without adding the table start offset
+dw_section_offset. The reader then builds the table end
+pointer da_end_table from dw_section_offset + offset_size
++ exten_size + arealen. When a table starts at a non-zero
+offset and its length passes the incomplete check yet its
+end exceeds the section, da_end_table points past the
+heap-allocated section buffer. dwarf_debug_addr_by_index
+uses that inflated end as its only bound, so high-index
+entries read address-size bytes past the end of the
+buffer. The out-of-bounds value is returned to the
+caller and is printed by dwarfdump. The defect is in
+src/lib/libdwarf/dwarf_debugaddr.c. A sibling DWARF5
+reader, .debug_str_offsets, performs the same computation
+correctly by adding the table start offset, and the internal
+.debug_addr path used for DW_FORM_addrx also checks against
+the real section size. The bug is reachable under default
+configuration by any consumer that iterates .debug_addr
+tables, for example dwarfdump --print-debug-addr or
+dwarfdump -a on a crafted object file.
+
+

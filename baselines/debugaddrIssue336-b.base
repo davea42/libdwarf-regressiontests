@@ -1,0 +1,4 @@
+table_offset 0x0 index 0 addr 0x4024
+table_offset 0x0 index 1 addr 0x1100
+table_offset 0x18 index 0 addr 0x4028
+table_offset 0x18 index 1 addr 0x1110
