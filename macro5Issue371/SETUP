@@ -1,0 +1,5 @@
+#!/bin/bash
+cc makenew.c
+hxdump dmbytes
+objcopy --only-keep-debug --update-section .debug_macro=dmbytes \
+   formcount.exe badformcount.exe

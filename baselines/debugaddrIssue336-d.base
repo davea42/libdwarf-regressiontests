@@ -15,3 +15,5 @@ table_offset 0x58 index 5 addr 0x100000c94
 table_offset 0x58 index 6 addr 0x100000c98
 table_offset 0x58 index 7 addr 0x100000ca8
 table_offset 0x58 index 8 addr 0x100000cbc
+test_debugaddr got DW_DLV_NO_ENTRY, ending loop at dwarf_debug_addr_table
+DONE test_debugaddr

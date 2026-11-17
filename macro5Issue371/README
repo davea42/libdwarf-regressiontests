@@ -1,0 +1,18 @@
+
+Issue #371.  (PR #371)
+
+A gigantic formcount in a dwarf4 .debug_macro section
+resulted in a crash due to accessing incorrect
+memory addresses.
+
+
+Now we check the size of formcount carefully
+and generate an error if it is too large.
+
+We use 
+../classmacroIssue350/m.o as a base  with .debug_macro
+and call it formcount.o here.
+
+
+
+

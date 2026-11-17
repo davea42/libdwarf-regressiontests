@@ -2,3 +2,5 @@ table_offset 0x0 index 0 addr 0x4024
 table_offset 0x0 index 1 addr 0x1100
 table_offset 0x18 index 0 addr 0x4028
 table_offset 0x18 index 1 addr 0x1110
+test_debugaddr got DW_DLV_NO_ENTRY, ending loop at dwarf_debug_addr_table
+DONE test_debugaddr
