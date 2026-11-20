@@ -1,0 +1,23 @@
+github Issue  #374
+
+In _dwarf_load_section() (src/lib/libdwarf/dwarf_init_finish.c),
+section->dss_data is set to the raw section bytes (line
+1599) before do_decompress() runs (line 1624). When
+do_decompress() fails, the function returns the error
+but leaves dss_data pointing at the compressed bytes,
+with dss_did_decompress still 0. The next load of the
+same section hits the early return at line 1526:
+
+    /* check to see if the section is already loaded */
+    if (section->dss_data !=  NULL) {
+        return DW_DLV_OK;
+    }
+so the caller gets DW_DLV_OK and reads the compressed
+payload (Elf64_Chdr followed by the zlib stream) as
+if it were the uncompressed section. The same applies
+to every section loaded through _dwarf_load_section()
+(.debug_info, .debug_abbrev, .debug_aranges, ...), and to
+any decompression failure (corrupt stream, or uncompress()
+failing for another reason such as memory).
+
+

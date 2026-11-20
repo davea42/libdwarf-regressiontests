@@ -950,6 +950,10 @@ runtest () {
       targ=$testsrc/$itarg
       echo "testsrc run: $targ"
     fi
+    if [ ! -f $targ ]
+    then
+        echo "FAIL test, no file $targ"
+    fi
     #  Add 1 to show our summary number. We have not yet
     #  counted it as a good or a fail.
     totalct=`expr $goodcount + $failcount + $skipcount + 1`
@@ -1403,6 +1407,24 @@ else
   runsingle ossfuzz69641.base ./fuzz_die_cu_attrs_loclist  --testobj=$testsrc/ossfuzz69641/fuzz_die_cu_attrs_loclist-6271271030030336
 fi
 
+# github issue #378
+# Certain PC-relative relocations now done correctly.
+runtest $d1 $d2 relocIssue378/t2.o -F
+exit 1
+
+ github Issue #374
+# decompress fails, previously lead to reading
+# compressed bytes as if they were decompressed.
+# Now avoids reading compressed as real section.
+runtest $d1 $d2 decompIssue374/tiny_corrupt.o -i -vvv
+
+# github PR #371  (a pull request)
+# we were missing checks of the formcount field
+# retrieved from the object file.
+# not as good a test as the pr submitter had.
+echo "$testsrc"
+runtest $d1 $d2 macro5Issue371/badformcount.exe -m
+
 # github PR #366  (a pull request)
 #In a 32-bit release build, t-bad reports no error: the
 #count is read from the bytes before the buffer, and the
@@ -1411,18 +1433,18 @@ fi
 #DW_DLE_GDB_INDEX_INDEX_ERROR for both offsets, which is
 #what the 32-bit build should do too.
 
-runtest $d1 $d2 $testsrc/gdbindexPR366/t-bad -I 
-runtest $d1 $d2 $testsrc/gdbindexPR366/t-far -I 
-runtest $d1 $d2 $testsrc/gdbindexPR366/t-name -I 
+runtest $d1 $d2 gdbindexPR366/t-bad -I 
+runtest $d1 $d2 gdbindexPR366/t-far -I 
+runtest $d1 $d2 gdbindexPR366/t-name -I 
 
 # github Issue #349  (a PR)
 # DW_LLEX_start_end_entry high end fix for DWARF4. 
-runtest $d1 $d2 $testsrc/lowhighIssue349/ok/s.dwo -i --print-debug-addr --file-tied=$testsrc/lowhighIssue349/ok/s.o
-runtest $d1 $d2 $testsrc/lowhighIssue349/bad/s.dwo -i --print-debug-addr --file-tied=$testsrc/lowhighIssue349/bad/s.o
+runtest $d1 $d2 lowhighIssue349/ok/s.dwo -i --print-debug-addr --file-tied=$testsrc/lowhighIssue349/ok/s.o
+runtest $d1 $d2 lowhighIssue349/bad/s.dwo -i --print-debug-addr --file-tied=$testsrc/lowhighIssue349/bad/s.o
 
 # github Issue #350
 # bad macro name spelling DW_FORM_CLASS_MAXCROPTR
-runtest $d1 $d2 $testsrc/classmacroIssue350/m.o -ku
+runtest $d1 $d2 classmacroIssue350/m.o -ku
 
 # github Issue #348
 # These should run perfectly, no errors.
