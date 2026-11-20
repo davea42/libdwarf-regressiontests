@@ -1,0 +1,5 @@
+#!/bin/bash
+
+gcc -O1 -gdwarf-5 -c t2.c        # t2.c below; also with -m32
+readelf --debug-dump=frames t2.o | grep FDE
+dwarfdump -F t2.o

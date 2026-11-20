@@ -1,0 +1,30 @@
+Issue #378
+
+update_entry() in dwarf_elfread.c applies every relocation
+that _dwarf_is_32bit_abs_reloc() accepts as S + A, and
+that function also accepts R_X86_64_PC32 and R_386_PC32
+(and R_386_GOTOFF/R_386_GOTPC).  A PC-relative relocation
+should store S + A - P. GCC emits R_X86_64_PC32 / R_386_PC32
+for the pcrel-encoded pc_begin of every FDE in .eh_frame,
+so for ordinary object files dwarfdump -F reports each
+FDE's range shifted by the offset of its pc_begin field:
+
+$ gcc -O1 -g -c t2.c        # t2.c below; also with -m32
+$ readelf --debug-dump=frames t2.o | grep FDE
+00000018 ... FDE cie=00000000 pc=0000000000000000..0000000000000009
+0000002c ... FDE cie=00000000 pc=0000000000000009..000000000000005a
+00000048 ... FDE cie=00000000 pc=000000000000005a..000000000000006e
+$ dwarfdump -F t2.o
+<    0><0x00000020:0x00000029>...
+<    1><0x0000003d:0x0000008e>...
+<    2><0x000000aa:0x000000be>...
+
+The differences are 0x20, 0x34 and 0x50, the offsets of
+the relocated fields (.rela.eh_frame has R_X86_64_PC32
+at exactly those offsets); the register rows are shifted
+the same way. With -m32 the same happens with R_386_PC32
+in .rel.eh_frame. Linked executables are not affected
+(no relocations).
+
+
+
