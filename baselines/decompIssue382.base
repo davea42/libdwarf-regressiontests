@@ -1,0 +1,15 @@
+Print object file dwarf/regressiontests/decompIssue374/tiny_corrupt.o
+Real Path dwarf/regressiontests/decompIssue374/tiny_corrupt.o
+Reading Cu 1 offset 0x0.
+Error: DW_DLE_ZLIB_DATA_ERROR (317) Z_DATA_ERROR compressed data corrupted
+Got DW_DLV_ERROR, continue
+Reading Cu 2 offset 0x0.
+Error: DW_DLE_SECTION_ERROR:  decompress failed. Section cannot be loaded. Likely corrupt object file.
+Got DW_DLV_ERROR, continue
+Reading Cu 3 offset 0x0.
+Error: DW_DLE_SECTION_ERROR:  decompress failed. Section cannot be loaded. Likely corrupt object file.
+Got DW_DLV_ERROR, continue
+Reading Cu 4 offset 0x0.
+Error: DW_DLE_SECTION_ERROR:  decompress failed. Section cannot be loaded. Likely corrupt object file.
+Got DW_DLV_ERROR, continue
+Done
