@@ -1,3 +1,89 @@
+2026-11-22:  David Anderson
+    commit c8ed428b38fbb883120383e6403da155f4aa0820
+
+    With latest test added.
+            modified:   DWARFTEST.sh
+
+2026-11-21:  David Anderson
+    commit cdbfb04f595388e1a67cf4e206e96c64fbd0d740
+
+    Adding new small test driver for Issue #382
+            new file:   baselines/decompIssue382.base
+            new file:   decompIssue382/test_cudecomp.c
+
+2026-11-20:  David Anderson
+    commit a3ab58193cc740fcd76830da102c68258104d68c
+
+    Accidentally included, now gone.
+            deleted:    gdbindexPR366/t
+
+2026-11-20:  David Anderson
+    commit 9bbfe86a1d35595d687d691f449c97baf58ba5ad
+
+    New test of #378
+            modified:   DWARFTEST.sh
+    Remembering test ingredients
+            new file:   decompIssue374/README
+            new file:   decompIssue374/SETUP
+            new file:   decompIssue374/modded.o
+            new file:   decompIssue374/tiny.c
+            new file:   decompIssue374/tiny.o
+            modified:   macro5Issue371/makenew.c
+            new file:   producerIssue368/test_producer.c
+
+2026-11-20:  David Anderson
+    commit bf2a449c9c414e1d83f62991269ec293e8be3dee
+
+    Refining existing testcase
+            new file:   decompIssue374/testobj.sh
+            new file:   decompIssue374/tiny_corrupt.o
+
+    New testcase
+            new file:   relocIssue378/README
+            new file:   relocIssue378/SETUP
+            new file:   relocIssue378/t2.c
+            new file:   relocIssue378/t2.o
+
+2026-11-17:  David Anderson
+    commit 1f2b59d869479fb0cc78c45190cb9fff44205454
+
+    updating baselines
+            modified:   baselines/debugaddrIssue336-a.base
+            modified:   baselines/debugaddrIssue336-b.base
+            modified:   baselines/debugaddrIssue336-c.base
+            modified:   baselines/debugaddrIssue336-d.base
+            modified:   debugaddrIssue336/test_debugaddr.c
+    New testcase
+            new file:   macro5Issue371/README
+            new file:   macro5Issue371/SETUP
+            new file:   macro5Issue371/badformcount.exe
+            new file:   macro5Issue371/badformcount.o
+            new file:   macro5Issue371/dmbytes
+            new file:   macro5Issue371/formcount.c
+            new file:   macro5Issue371/formcount.exe
+            new file:   macro5Issue371/formcount.o
+            new file:   macro5Issue371/makenew
+            new file:   macro5Issue371/makenew.c
+
+2026-11-08:  David Anderson
+    commit 1655c584dbd5830a682e165a6eea62cddcc03df2
+
+    Updates to correct values
+            new file:   baselines/debugaddrIssue336-a.base
+            new file:   baselines/debugaddrIssue336-b.base
+            new file:   baselines/debugaddrIssue336-c.base
+            new file:   baselines/debugaddrIssue336-d.base
+            new file:   debugaddrIssue336/README
+    This test code was not handling arguments the test harness
+    added in some cases. Now we see and bypass those.
+            new file:   debugaddrIssue336/test_debugaddr.c
+
+2026-11-07:  David Anderson
+    commit 7ae5f157d7dd5219d29498b33335a135c99a0110
+
+    With latest test set added.
+            modified:   ChangeLog
+
 2026-11-07:  David Anderson
     commit 3276e118033fb5058eb6b11d662fff5b41ba0e3b
 
