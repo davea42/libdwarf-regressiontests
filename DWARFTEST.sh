@@ -952,7 +952,7 @@ runtest () {
     fi
     if [ ! -f $targ ]
     then
-        echo "FAIL test, no file $targ"
+        echo "tentative FAIL test, no file $targ (perhaps intended as-is)"
     fi
     #  Add 1 to show our summary number. We have not yet
     #  counted it as a good or a fail.
@@ -1168,6 +1168,21 @@ done
 for f in debugaddrIssue336
 do
   sa=test_debugaddr
+  echo "====BUILD $f"
+  mklocal $f
+  x="$CC $opt -I$codedir/src/lib/libdwarf $libzhdr -I$libbld \
+     -I$libbld/libdwarf $nonsharedopt\
+     -gdwarf $nlizeopt $testsrc/$f/${sa}.c \
+     -o $sa  $dwlib $libzlib $libzlink"
+  echo "$x"
+  $x
+  r=$?
+  chkresbld $r "compile of $sa failed" 
+  cd ..
+done
+for f in decompIssue382
+do
+  sa=test_cudecomp
   echo "====BUILD $f"
   mklocal $f
   x="$CC $opt -I$codedir/src/lib/libdwarf $libzhdr -I$libbld \
@@ -1410,13 +1425,14 @@ fi
 # github issue #378
 # Certain PC-relative relocations now done correctly.
 runtest $d1 $d2 relocIssue378/t2.o -F
-exit 1
 
  github Issue #374
 # decompress fails, previously lead to reading
 # compressed bytes as if they were decompressed.
 # Now avoids reading compressed as real section.
 runtest $d1 $d2 decompIssue374/tiny_corrupt.o -i -vvv
+# Failure in decompress now communicated from elf to dwarf part.  
+runsingle   decompIssue382.base decompIssue382/test_cudecomp $testsrc/decompIssue374/tiny_corrupt.o
 
 # github PR #371  (a pull request)
 # we were missing checks of the formcount field
@@ -2180,7 +2196,7 @@ else
 fi
 
 # Early test of -h.
-runtest $d1 $d2 foo.o -h
+runtest $d1 $d2 emre3/foo.o -h
 
 # Testing that the elf extension of using sh_size and sh_link
 # as values of e_shnum and e_shstrndx in the Elf header.
@@ -2423,22 +2439,22 @@ else
   if [ "x$skipdecompress" = "xn" ]
   then
     runtest $d1 $d2 compressed-le/comprelad32.x -a
-    runtest $d1 $d2 compressed_le/comprelad32.x -a
-    runtest $d1 $d2 compressed_le/comprelad.x -a
-    runtest $d1 $d2 compressed_le/comprelaf32.x -a
-    runtest $d1 $d2 compressed_le/comprelaf.x -a
-    runtest $d1 $d2 compressed_le/comprelal.x -a
-    runtest $d1 $d2 compressed_le/comprelar32.x -a
-    runtest $d1 $d2 compressed_le/comprelar.x -a
-    runtest $d1 $d2 compressed_le/comprelat32.x -a
-    runtest $d1 $d2 compressed_le/comprelat.x -a
-    runtest $d1 $d2 compressed_le/compshstrtab.x -a
-    runtest $d1 $d2 compressed_le/compstrtab32.x -a
-    runtest $d1 $d2 compressed_le/compstrtab.x -a
-    runtest $d1 $d2 compressed_le/compsymtab32.x -a
-    runtest $d1 $d2 compressed_le/compsymtab.x
+    runtest $d1 $d2 compressed-le/comprelad32.x -a
+    runtest $d1 $d2 compressed-le/comprelad.x -a
+    runtest $d1 $d2 compressed-le/comprelaf32.x -a
+    runtest $d1 $d2 compressed-le/comprelaf.x -a
+    runtest $d1 $d2 compressed-le/comprelal.x -a
+    runtest $d1 $d2 compressed-le/comprelar32.x -a
+    runtest $d1 $d2 compressed-le/comprelar.x -a
+    runtest $d1 $d2 compressed-le/comprelat32.x -a
+    runtest $d1 $d2 compressed-le/comprelat.x -a
+    runtest $d1 $d2 compressed-le/compshstrtab.x -a
+    runtest $d1 $d2 compressed-le/compstrtab32.x -a
+    runtest $d1 $d2 compressed-le/compstrtab.x -a
+    runtest $d1 $d2 compressed-le/compsymtab32.x -a
+    runtest $d1 $d2 compressed-le/compsymtab.x
     runtest $d1 $d2 compressed-le/hello32.x -a
-    runtest $d1 $d2 compressed_le/hello.x -a
+    runtest $d1 $d2 compressed-le/hello.x -a
   else 
     echo "=====SKIP  decompress various sections tests "
     skipcount=`expr $skipcount +  16`
@@ -2745,14 +2761,14 @@ runtest $d1 $d2   wolff/POC1 -a
 runtest $d1 $d2   wolff/POC1 -b
 
 #Show the usage options list
-runtest $d1 $d2 foo.o -h
-runtest $d1 $d2 foo.o --help
+runtest $d1 $d2 emre3/foo.o -h
+runtest $d1 $d2 emre3/foo.o --help
 # Some errors in options list use, which
 # should not show the options list
-runtest $d1 $d2 foo.o  -j
-runtest $d1 $d2 foo.o -x unknown
-runtest $d1 $d2 foo.o --unknown-longopt
-runtest $d1 $d2 foo.o -M  -M
+runtest $d1 $d2 emre3/foo.o  -j
+runtest $d1 $d2 emre3/foo.o -x unknown
+runtest $d1 $d2 emre3/foo.o --unknown-longopt
+runtest $d1 $d2 emre3/foo.o -M  -M
 
 # This has right idea in .debug_str_offsets, but wrong table length.
 runtest $d1 $d2 enciso8/test-clang-dw5.o -s --print-str-offsets
@@ -3775,7 +3791,7 @@ fi
 runtest $d1 $d2 emre4/test19_64_dbg -v  --print-macinfo
 runtest $d1 $d2 emre4/test3_64_dbg -v  --print-macinfo
 runtest $d1 $d2 emre5/test33_64_opt_fpo_split.dwp -v  --print-macinfo
-runtest $d1 $d2 shopof1/main.exe -v  --print-macinfo
+runtest $d1 $d2 shopov1/main.exe -v  --print-macinfo
 
 runtest $d1 $d2 convey/foo.g3-O0-strictdwarf.o -v  --print-macinfo
 runtest $d1 $d2 enciso8/test-clang-dw5.o  -v  --print-macinfo
@@ -3866,7 +3882,7 @@ runtest $d1 $d2 irixn32/dwarfdump -i -G -d
 # Adding -D is useless since then the attributes don't print at all so
 # one cannot see the removal of offset from the loclist.
 runtest $d1 $d2 irixn32/libc.so -g  -v -x name=dwarfdump.conf  -x abi=mips
-runtest $d1 $d2 --show-dwarfdump-conf ia32/mytry.ia32 -i -G
+runtest $d1 $d2 ia32/mytry.ia32 --show-dwarfdump-conf -i -G
 runtest $d1 $d2 ia32/mytry.ia32 -i -G
 runtest $d1 $d2 ia32/mytry.ia32 -i -G -d
 runtest $d1 $d2 ia32/mytry.ia32 -ka -G -d
