@@ -1,0 +1,8 @@
+#!/bin/bash
+
+gcc -O2 -gdwarf-5 -c ll.c -o ll.o
+s=/home/davea/dwarf/code/src/lib/libdwarf
+cc ll-api.c -I$s  /var/tmp/builds/bld/src/lib/libdwarf/.libs/libdwarf.a -lz 
+./a.out ll.o
+
+
