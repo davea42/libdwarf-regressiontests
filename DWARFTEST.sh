@@ -1165,6 +1165,23 @@ do
   r=$?
   chkresbld $r "compile of ${f}.c failed" 
 done
+
+for f in lleIssue380
+do
+  sa=test_ll_api
+  echo "====BUILD $f"
+  mklocal $f
+  x="$CC $opt -I$codedir/src/lib/libdwarf $libzhdr -I$libbld \
+     -I$libbld/libdwarf $nonsharedopt\
+     -gdwarf $nlizeopt $testsrc/$f/${sa}.c \
+     -o $sa  $dwlib $libzlib $libzlink"
+  echo "$x"
+  $x
+  r=$?
+  chkresbld $r "compile of $sa failed" 
+  cd ..
+done
+
 for f in debugaddrIssue336
 do
   sa=test_debugaddr
@@ -1180,6 +1197,7 @@ do
   chkresbld $r "compile of $sa failed" 
   cd ..
 done
+
 for f in decompIssue382
 do
   sa=test_cudecomp
@@ -1421,6 +1439,13 @@ then
 else
   runsingle ossfuzz69641.base ./fuzz_die_cu_attrs_loclist  --testobj=$testsrc/ossfuzz69641/fuzz_die_cu_attrs_loclist-6271271030030336
 fi
+
+# github issue #380
+# incorrect offsets in read_single_lle_entry()
+runsingle lleIssue380.base ./lleIssue380/test_ll_api $testsrc/lleIssue380/ll.o
+runtest $d1 $d2 lleIssue380/ll.o  --print-raw-loclists --print-raw-rnglists
+runtest $d1 $d2 rnglistsIssue341/rng.o --print-raw-loclists --print-raw-rnglists
+runtest $d1 $d2 rnglists/extractdba.o --print-raw-loclists --print-raw-rnglists
 
 # github issue #378
 # Certain PC-relative relocations now done correctly.
@@ -2120,7 +2145,7 @@ runtest $d1 $d2 polar/cpp_test.o --print-debug-names
 
 # New as of 24 Oct 2026.
 runtest $d1 $d2 polar/hello.o --print-debug-names
-runtest $d1 $d2 pubname/dw5_names.o  --print-debug-names
+runtest $d1 $d2 pubnames/dw5_names.o  --print-debug-names
 
 # New tests as of July 2024.
 runtest $d1 $d2 rifkin3/stacktrace.cpp.dwo --print-ranges --file-tied=$testsrc/rifkin3/unittest -M -i -vvv -G
