@@ -114,7 +114,7 @@ cat ./$b
 . $testsrc/BASEFUNCS.sh
 
 warn="-Wall"
-opt="-O0"
+opt="-O0 -gdwarf-5"
 opt=
 dwarfgenok=y
 if [ $platform = "macos" ]
@@ -1440,9 +1440,13 @@ else
   runsingle ossfuzz69641.base ./fuzz_die_cu_attrs_loclist  --testobj=$testsrc/ossfuzz69641/fuzz_die_cu_attrs_loclist-6271271030030336
 fi
 
+# New Nov 24, 2026.  elf object with improper section type and flags
+runsingle ossfuzz590193532.base ./fuzz_globals --testobj=$testsrc/ossfuzz590193532/fuzz_globals-4849281616642048
+
 # github issue #380
 # incorrect offsets in read_single_lle_entry()
 runsingle lleIssue380.base ./lleIssue380/test_ll_api $testsrc/lleIssue380/ll.o
+runsingle lleIssue380.base-v ./lleIssue380/test_ll_api -v $testsrc/lleIssue380/ll.o
 runtest $d1 $d2 lleIssue380/ll.o  --print-raw-loclists --print-raw-rnglists
 runtest $d1 $d2 rnglistsIssue341/rng.o --print-raw-loclists --print-raw-rnglists
 runtest $d1 $d2 rnglists/extractdba.o --print-raw-loclists --print-raw-rnglists
