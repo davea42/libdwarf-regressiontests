@@ -1,1 +1,83 @@
-junk
+Context 0 header offset 0x0 offsz 4 DWver 5 
+  Addrsz 8 entrycount 0 offsetarray at 12 firstle 0xc pastlast 0x68
+entry 0x0000000c kind 0 DW_LLE_end_of_list        
+entry 0x0000000d kind 0 DW_LLE_end_of_list        
+entry 0x0000000e kind 0 DW_LLE_end_of_list        
+entry 0x0000000f kind 0 DW_LLE_end_of_list        
+entry 0x00000010 kind 0 DW_LLE_end_of_list        
+entry 0x00000011 kind 0 DW_LLE_end_of_list        
+entry 0x00000012 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0016 blocksize  1 first-op 0x55
+      pair value  0x0     0xa
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x16
+entry 0x00000017 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x001b blocksize  1 first-op 0x56
+      pair value  0xa     0x27
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x1b
+entry 0x0000001c kind 4 DW_LLE_offset_pair        len  8: expr_ops_offset 0x0020 blocksize  4 first-op 0xa3
+      pair value  0x27     0x28
+    Expr list len 1
+    Number of ops : 2
+    expr offset   : 0x20
+entry 0x00000024 kind 0 DW_LLE_end_of_list        
+entry 0x00000025 kind 0 DW_LLE_end_of_list        
+entry 0x00000026 kind 0 DW_LLE_end_of_list        
+entry 0x00000027 kind 0 DW_LLE_end_of_list        
+entry 0x00000028 kind 0 DW_LLE_end_of_list        
+entry 0x00000029 kind 0 DW_LLE_end_of_list        
+entry 0x0000002a kind 0 DW_LLE_end_of_list        
+entry 0x0000002b kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x002f blocksize  1 first-op 0x54
+      pair value  0x0     0x15
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x2f
+entry 0x00000030 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0034 blocksize  1 first-op 0x53
+      pair value  0x15     0x26
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x34
+entry 0x00000035 kind 4 DW_LLE_offset_pair        len  8: expr_ops_offset 0x0039 blocksize  4 first-op 0xa3
+      pair value  0x26     0x28
+    Expr list len 1
+    Number of ops : 2
+    expr offset   : 0x39
+entry 0x0000003d kind 0 DW_LLE_end_of_list        
+entry 0x0000003e kind 0 DW_LLE_end_of_list        
+entry 0x0000003f kind 0 DW_LLE_end_of_list        
+entry 0x00000040 kind 0 DW_LLE_end_of_list        
+entry 0x00000041 kind 0 DW_LLE_end_of_list        
+entry 0x00000042 kind 0 DW_LLE_end_of_list        
+entry 0x00000043 kind 0 DW_LLE_end_of_list        
+entry 0x00000044 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0048 blocksize  1 first-op 0x55
+      pair value  0xa     0x15
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x48
+entry 0x00000049 kind 4 DW_LLE_offset_pair        len 10: expr_ops_offset 0x004d blocksize  6 first-op 0x76
+      pair value  0x15     0x16
+    Expr list len 1
+    Number of ops : 4
+    expr offset   : 0x4d
+entry 0x00000053 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0057 blocksize  1 first-op 0x50
+      pair value  0x16     0x1e
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x57
+entry 0x00000058 kind 0 DW_LLE_end_of_list        
+entry 0x00000059 kind 0 DW_LLE_end_of_list        
+entry 0x0000005a kind 0 DW_LLE_end_of_list        
+entry 0x0000005b kind 0 DW_LLE_end_of_list        
+entry 0x0000005c kind 0 DW_LLE_end_of_list        
+entry 0x0000005d kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0061 blocksize  1 first-op 0x55
+      pair value  0x1a     0x1e
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x61
+entry 0x00000062 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0066 blocksize  1 first-op 0x50
+      pair value  0x1f     0x25
+    Expr list len 1
+    Number of ops : 1
+    expr offset   : 0x66
+entry 0x00000067 kind 0 DW_LLE_end_of_list        

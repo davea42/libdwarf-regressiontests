@@ -1,11 +1,24 @@
-entry 0x00000012 kind    4 len  5: expr_ops_offset 0x0013 blocksize  1 first-op 0x55
-entry 0x00000017 kind    4 len  5: expr_ops_offset 0x0018 blocksize  1 first-op 0x56
-entry 0x0000001c kind    4 len  8: expr_ops_offset 0x001d blocksize  4 first-op 0xa3
-entry 0x0000002b kind    4 len  5: expr_ops_offset 0x002c blocksize  1 first-op 0x54
-entry 0x00000030 kind    4 len  5: expr_ops_offset 0x0031 blocksize  1 first-op 0x53
-entry 0x00000035 kind    4 len  8: expr_ops_offset 0x0036 blocksize  4 first-op 0xa3
-entry 0x00000044 kind    4 len  5: expr_ops_offset 0x0045 blocksize  1 first-op 0x55
-entry 0x00000049 kind    4 len 10: expr_ops_offset 0x004a blocksize  6 first-op 0x76
-entry 0x00000053 kind    4 len  5: expr_ops_offset 0x0054 blocksize  1 first-op 0x50
-entry 0x0000005d kind    4 len  5: expr_ops_offset 0x005e blocksize  1 first-op 0x55
-entry 0x00000062 kind    4 len  5: expr_ops_offset 0x0063 blocksize  1 first-op 0x50
+Context 0 header offset 0x0 offsz 4 DWver 5 
+  Addrsz 8 entrycount 0 offsetarray at 12 firstle 0xc pastlast 0x68
+entry 0x00000012 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0016 blocksize  1 first-op 0x55
+      pair value  0x0     0xa
+entry 0x00000017 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x001b blocksize  1 first-op 0x56
+      pair value  0xa     0x27
+entry 0x0000001c kind 4 DW_LLE_offset_pair        len  8: expr_ops_offset 0x0020 blocksize  4 first-op 0xa3
+      pair value  0x27     0x28
+entry 0x0000002b kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x002f blocksize  1 first-op 0x54
+      pair value  0x0     0x15
+entry 0x00000030 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0034 blocksize  1 first-op 0x53
+      pair value  0x15     0x26
+entry 0x00000035 kind 4 DW_LLE_offset_pair        len  8: expr_ops_offset 0x0039 blocksize  4 first-op 0xa3
+      pair value  0x26     0x28
+entry 0x00000044 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0048 blocksize  1 first-op 0x55
+      pair value  0xa     0x15
+entry 0x00000049 kind 4 DW_LLE_offset_pair        len 10: expr_ops_offset 0x004d blocksize  6 first-op 0x76
+      pair value  0x15     0x16
+entry 0x00000053 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0057 blocksize  1 first-op 0x50
+      pair value  0x16     0x1e
+entry 0x0000005d kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0061 blocksize  1 first-op 0x55
+      pair value  0x1a     0x1e
+entry 0x00000062 kind 4 DW_LLE_offset_pair        len  5: expr_ops_offset 0x0066 blocksize  1 first-op 0x50
+      pair value  0x1f     0x25
