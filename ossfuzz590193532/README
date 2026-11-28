@@ -1,0 +1,18 @@
+Bug filed  24 Nov 2026
+
+	Running: /mnt/scratch0/clusterfuzz/bot/inputs/fuzzer-testcases/crash-874a5c5f0bf6e0907bc90788c2c9db2db0d2ec08
+/src/libdwarf/src/lib/libdwarf/dwarf_util.c:1164:13: runtime error: load of null pointer of type 'Dwarf_Small' (aka 'unsigned char')
+    #0 0x56eed6ff00ed in _dwarf_check_string_valid libdwarf/src/lib/libdwarf/dwarf_util.c:1164:13
+    #1 0x56eed6f7bdb6 in dwarf_dnames_name libdwarf/src/lib/libdwarf/dwarf_debugnames.c:1547:17
+    #2 0x56eed6f988da in _dwarf_internal_get_debug_names_globals libdwarf/src/lib/libdwarf/dwarf_global.c:363:19
+    #3 0x56eed6f988da in dwarf_globals_by_type libdwarf/src/lib/libdwarf/dwarf_global.c:1213:15
+    #4 0x56eed6f75032 in get_globals_by_type_example libdwarf/fuzz/fuzz_globals.c:146:11
+    #5 0x56eed6f75032 in LLVMFuzzerTestOneInput libdwarf/fuzz/fuzz_globals.c:75:5
+    #6 0x56eed6ecd23d in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:619:13
+    #7 0x56eed6eb7fc2 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:329:6
+    #8 0x56eed6ebde90 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:865:9
+    #9 0x56eed6ee99b2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #10 0x79e7c88c11c9 in __libc_start_call_main sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x79e7c88c128a in __libc_start_main csu/libc-start.c:360:3
+    #12 0x56eed6eb10a4 in _start
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior libdwarf/src/lib/libdwarf/dwarf_util.c:1164:13
