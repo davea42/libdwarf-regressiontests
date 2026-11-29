@@ -1440,6 +1440,9 @@ else
   runsingle ossfuzz69641.base ./fuzz_die_cu_attrs_loclist  --testobj=$testsrc/ossfuzz69641/fuzz_die_cu_attrs_loclist-6271271030030336
 fi
 
+# New Nov 28, 2026.  
+runsingle ossfuzz590193532.base ./fuzz_macro_dwarf5 --testobj=$testsrc/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
+
 # New Nov 24, 2026.  elf object with improper section type and flags
 runsingle ossfuzz590193532.base ./fuzz_globals --testobj=$testsrc/ossfuzz590193532/fuzz_globals-4849281616642048
 
