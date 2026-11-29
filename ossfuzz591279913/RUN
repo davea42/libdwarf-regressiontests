@@ -1,0 +1,4 @@
+
+Use in dwt dir.
+valgrind ./fuzz_macro_dwarf5 --testobj=/home/davea/dwarf/regressiontests/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
+

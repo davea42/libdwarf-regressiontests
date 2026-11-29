@@ -1,0 +1,12 @@
+
+28 November 2026.
+
+ossfuzz 591279913
+
+The object file is very messed up.
+
+The object file claims it is a shared object file.
+
+section names are corrupted and .debug_cu_index is marked
+as an SHT_RELA section.
+Most section names are garbage.
